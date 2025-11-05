@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#">Simple Store</a>
+            <div class="search">
+                <input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products">
+            </div>
+            <button id="cartButton" class="cart-button" aria-label="Open cart" title="Cart">
+                <span class="cart-icon">🛒</span>
+                <span id="cartCount" class="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container main">
+        <aside class="filters" aria-label="Filters">
+            <h3>Filters</h3>
+            <div class="filter-group">
+                <label for="categorySelect">Category</label>
+                <select id="categorySelect">
+                    <option value="all">All</option>
+                </select>
+            </div>
+            <div class="filter-group range">
+                <label for="priceRange">Max Price: <span id="priceValue"></span></label>
+                <input id="priceRange" type="range" min="0" max="500" step="1" value="500">
+            </div>
+            <button id="clearFilters" class="btn secondary">Clear filters</button>
+        </aside>
+
+        <section class="content">
+            <div id="alerts" class="alerts" role="status" aria-live="polite"></div>
+            <div id="productGrid" class="grid" aria-label="Products"></div>
+        </section>
+    </main>
+
+    <dialog id="cartDrawer" class="cart-drawer">
+        <form method="dialog" class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="icon-btn" aria-label="Close">✕</button>
+        </form>
+        <div id="cartItems" class="cart-items" aria-label="Cart items"></div>
+        <div class="cart-footer">
+            <div class="totals">
+                <div class="row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="row small">
+                    <span>Tax (8%)</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="row grand">
+                    <strong>Total</strong>
+                    <strong id="grandTotal">$0.00</strong>
+                </div>
+            </div>
+            <button id="checkoutBtn" class="btn primary full">Checkout</button>
+        </div>
+    </dialog>
+
+    <dialog id="checkoutModal" class="checkout-modal">
+        <form id="checkoutForm" method="dialog" class="checkout-form">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <button class="icon-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="form-grid">
+                <label>
+                    <span>Full Name</span>
+                    <input name="name" type="text" required>
+                </label>
+                <label>
+                    <span>Email</span>
+                    <input name="email" type="email" required>
+                </label>
+                <label>
+                    <span>Address</span>
+                    <input name="address" type="text" required>
+                </label>
+                <label>
+                    <span>City</span>
+                    <input name="city" type="text" required>
+                </label>
+                <label>
+                    <span>Card Number</span>
+                    <input name="card" inputmode="numeric" minlength="12" maxlength="19" required>
+                </label>
+                <label>
+                    <span>Expiry (MM/YY)</span>
+                    <input name="expiry" placeholder="MM/YY" required>
+                </label>
+                <label>
+                    <span>CVC</span>
+                    <input name="cvc" inputmode="numeric" minlength="3" maxlength="4" required>
+                </label>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn primary">Pay Now</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>© <span id="year"></span> Simple Shop</div>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
+
+
